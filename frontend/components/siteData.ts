@@ -30,6 +30,11 @@ export const milestones: Milestone[] = [
   },
   {
     year: '2026',
+    title: '3rd Place — HooHacks × Jane Street Estimathon',
+    body: "3rd of 34 teams with a score of 440 on November 9, 2026. Jane Street's team estimation contest: answer each question with an interval tight enough to score well and wide enough to hold the true value.",
+  },
+  {
+    year: '2026',
     title: 'Software Engineer Intern — Wells Fargo',
     body: 'A BDD regression suite of 61 end-to-end scenarios across check-processing workflows, and a SQL-backed resource pool that cut cross-browser runtime by 37%.',
   },
