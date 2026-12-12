@@ -17,6 +17,16 @@ export interface Project {
   period: string
 }
 
+export interface Research {
+  id: string
+  title: string
+  status: string
+  context: string
+  desc: string
+  tags: string
+  url?: string
+}
+
 /**
  * Markers you swim past in the pool hero, ordered newest -> oldest: swimming
  * down the lane walks backwards through the work. `year` is a short label
@@ -62,6 +72,51 @@ export const milestones: Milestone[] = [
     year: 'UVA',
     title: 'University of Virginia',
     body: "Bachelor's in computer science and applied statistics, May 2026, 3.9 GPA. Master's in computer science at UVA, expected May 2027.",
+  },
+]
+
+export const research: Research[] = [
+  {
+    id: 'ads-vla',
+    title: 'Vision-Language Models for Autonomous Driving',
+    status: 'Ongoing',
+    context: 'Graduate research · UVA',
+    desc: `Studying vision-language and vision-language-action models (VLMs and VLAs) for autonomous driving, and where they break: open-loop scores that don't predict closed-loop driving, weak spatial grounding and hallucinated objects across cameras, and reasoning traces the planned trajectory quietly ignores. The focus is on long-tail, safety-critical scenes.`,
+    tags: 'VLMs · VLAs · Autonomous driving',
+  },
+  {
+    id: 'compaction-routing',
+    title: 'Compaction-Aware Provider Routing',
+    status: 'Dec 2026',
+    context: 'CS 6501 · AI Systems · with Allen Huo',
+    desc: `Built a gateway between the Pi coding agent and OpenRouter that switches inference providers only at context compactions, when most of the prompt cache is thrown away anyway, and routes summary requests on their own. Evaluated with a trace simulator and live on 15 SWE-bench Verified tasks: at a 16k context window the router cut estimated cost 20.9% for 7.1% more model time, beating any static mix of the two providers (95% CI +16% to +45%). At 32k the gain was within noise, and the sample was too small to show task success holds up.`,
+    tags: 'Python · TypeScript · LLM inference · SWE-bench',
+    url: 'https://github.com/allenh99/AISystemsProject',
+  },
+  {
+    id: 'dc-network-survey',
+    title: 'Survey: KV-Cache-Centric LLM Inference Serving',
+    status: 'Dec 2026',
+    context: 'CS 6501 · Network Infrastructure in Data Centers · sole author',
+    desc: `A survey of 12 LLM serving systems from 2022–2026, including vLLM's PagedAttention, Orca, Sarathi-Serve, DistServe, Splitwise and Mooncake, organized around where the KV cache lives and how it moves: GPU memory management, colocated batching and scheduling, prefill/decode disaggregation, and cache storage. It compares when moving cached state across the network beats recomputing it, and when splitting prefill from decode is worth the extra communication, then lays out open problems in adaptive disaggregation, network-aware scheduling and distributed caching.`,
+    tags: 'LLM serving · KV cache · Data center networks',
+  },
+  {
+    id: 'dpir-cardiac',
+    title: 'Cardiac MRI Restoration with DPIR',
+    status: 'Dec 2026',
+    context: 'CS 6501 · Machine Learning in Image Analysis · team of four',
+    desc: `Tested whether the DPIR plug-and-play framework can restore noisy 64×64 cardiac MR images to their reference scans. No degradation operator links the two, so classic DPIR scored below a mean-image baseline (13.83 vs 14.20 dB PSNR). Learned components fixed that: the fine-tuned DRUNet models I tested reached 14.69 dB, and the team's flip → CNN → DPIR pipeline was best at 15.12 dB on 130 test images (about 15 independent cases). I also verified the DPIR baseline, coordinated the work and presented the results.`,
+    tags: 'Image restoration · DPIR · DRUNet',
+  },
+  {
+    id: 'quorumgraph',
+    title: 'QuorumGraph',
+    status: 'Nov 2026',
+    context: 'Trust and oversight for self-modifying AI agents',
+    desc: `Quorum-based trust, authorization and revocation for autonomous agents: an agent reaches protected resources only while at least two of three independent validators endorse it, and its clones inherit nothing. Evolutionary simulations of self-modifying agents, run through the real API, found that punishment alone selects for opacity, and that auditing sampled actions rather than agents closes most of the gap.`,
+    tags: 'Python · FastAPI · SQLite',
+    url: 'https://github.com/2023EvanZ/quorumgraph',
   },
 ]
 

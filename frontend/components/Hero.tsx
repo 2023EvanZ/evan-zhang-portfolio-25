@@ -8,6 +8,7 @@ const PoolWorld = dynamic(() => import('./PoolWorld'), { ssr: false })
 
 const nav = [
   { label: 'About', href: '#about' },
+  { label: 'Research', href: '#research' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ]
