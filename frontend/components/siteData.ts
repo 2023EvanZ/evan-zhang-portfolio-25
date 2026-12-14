@@ -88,7 +88,7 @@ export const research: Research[] = [
     id: 'compaction-routing',
     title: 'Compaction-Aware Provider Routing',
     status: 'Dec 2026',
-    context: 'CS 6501 · AI Systems · with Allen Huo',
+    context: 'CS 6501 · AI Systems · with a partner',
     desc: `Built a gateway between the Pi coding agent and OpenRouter that switches inference providers only at context compactions, when most of the prompt cache is thrown away anyway, and routes summary requests on their own. Evaluated with a trace simulator and live on 15 SWE-bench Verified tasks: at a 16k context window the router cut estimated cost 20.9% for 7.1% more model time, beating any static mix of the two providers (95% CI +16% to +45%). At 32k the gain was within noise, and the sample was too small to show task success holds up.`,
     tags: 'Python · TypeScript · LLM inference · SWE-bench',
     url: 'https://github.com/allenh99/AISystemsProject',
